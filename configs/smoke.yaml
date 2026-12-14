@@ -1,0 +1,18 @@
+# Tiny end-to-end run to check the pipeline on the laptop in minutes.
+base: default.yaml
+run_name: smoke
+data:
+  max_spectra_per_fold: 2000
+  tag: smoke
+sae:
+  n_units: 512
+  k: 16
+  epochs: 5
+  batch_size: 512
+controls:
+  pca_components: 128
+  nmf_components: 64
+  nmf_subsample: 2000
+ms2lda:
+  n_motifs: 512
+  n_iterations: 500

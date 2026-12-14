@@ -1,0 +1,9 @@
+# Main environment: data prep, DreaMS embeddings, SAE training, controls, scoring.
+# DreaMS itself is installed from a clone in external/ (see README, "Setup").
+name: nmm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - git

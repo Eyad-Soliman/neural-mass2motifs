@@ -1,0 +1,53 @@
+# Main experiment config. Every script reads this (or a file that inherits from it).
+# Override any value from the command line:  --set sae.k=64 seed=1
+run_name: sae_4096_k32
+seed: 0                      # one seed drives Python, NumPy and PyTorch (see src/nmm/config.py)
+
+paths:
+  data_dir: data             # relative paths are relative to the project root
+  outputs_dir: outputs
+
+data:
+  tsv: MassSpecGym.tsv       # or MassSpecGym1.5.tsv (pairs with the data-safe DreaMS checkpoint)
+  adducts: ["[M+H]+"]        # positive mode, protonated only; open question in STATUS.md
+  instrument_types: null     # e.g. ["Orbitrap", "QTOF"]; null keeps all
+  max_spectra_per_fold: null # set a number for quick runs (see configs/smoke.yaml)
+  tag: full                  # processed files go to data/processed/<tag>/
+
+dreams:
+  checkpoint: null           # null = public DreaMS weights (test-fold leakage caveat); set path to data-safe ckpt
+  batch_size: 64
+
+sae:
+  n_units: 4096
+  k: 32
+  k_aux: 256
+  aux_coef: 0.03125          # 1/32, as in Gao et al. 2024
+  dead_after_samples: 50000
+  lr: 3.0e-4
+  batch_size: 4096
+  epochs: 50
+  patience: 5
+
+controls:
+  pca_components: 1024       # max = embedding dim; split into +/- -> 2048 units
+  nmf_components: 1024
+  nmf_subsample: 50000       # NMF is slow; fit on a train subsample
+  mass_bins: 64
+
+concepts:
+  maccs: true
+  rdkit_fragments: true
+  class_csv: null            # optional: CSV with an inchikey column + one 0/1 column per class
+
+scoring:
+  f1_threshold: 0.5          # primary: a unit-concept pair counts if F1 > this on val AND test (InterPLM)
+  mcc_threshold: 0.5         # chance-corrected: pair counts if MCC > this on val AND test (main claim)
+  threshold: 0.9             # secondary AUROC criterion, kept for comparison
+  min_positives: 20          # a concept needs >= 20 positive spectra in val and in test
+  min_negatives: 20          # ... and >= 20 negative spectra, so near-universal concepts are skipped
+  dedupe_jaccard: 1.0        # 1.0 = drop only identical concept columns; e.g. 0.9 also merges near-duplicates
+
+ms2lda:
+  n_motifs: 4096             # K = SAE width
+  n_iterations: 5000

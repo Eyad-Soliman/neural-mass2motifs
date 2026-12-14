@@ -1,0 +1,5 @@
+# Control: same architecture, random weights, no training.
+base: default.yaml
+run_name: random_sae_4096_k32
+sae:
+  epochs: 0

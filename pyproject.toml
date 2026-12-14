@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nmm"
+version = "0.1.0"
+description = "Neural Mass2Motifs: TopK sparse autoencoder on DreaMS MS/MS embeddings vs. MS2LDA"
+requires-python = ">=3.10"
+# Kept deliberately small. torch, numpy, pandas, scikit-learn, rdkit, pyarrow and
+# huggingface_hub all come from DreaMS's pinned install (external/DreaMS), and
+# listing them here could make pip fight those pins.
+dependencies = ["pyyaml", "scipy", "tqdm"]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

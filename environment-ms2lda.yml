@@ -1,0 +1,13 @@
+# Separate environment for the MS2LDA 2.0 baseline only.
+# MS2LDA pins numpy 1.26.4 while DreaMS pins numpy 1.25.0, so they cannot share an env.
+# The two environments talk through files: MGF in, motif activations (.npz) out.
+name: ms2lda
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - "ms2lda>=2.0,<2.1"
+      - pyyaml
+      - scipy

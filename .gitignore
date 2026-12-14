@@ -1,0 +1,43 @@
+# Data, model outputs and cloned repos stay out of git
+data/*
+!data/.gitkeep
+!data/raw/
+!data/processed/
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+outputs/*
+!outputs/.gitkeep
+external/*
+!external/.gitkeep
+
+# SLURM logs
+slurm-*.out
+scripts/slurm/logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# Large artifacts anywhere
+*.ckpt
+*.pt
+*.npy
+*.npz
+*.hdf5
+*.h5
+*.parquet
+*.mgf
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
